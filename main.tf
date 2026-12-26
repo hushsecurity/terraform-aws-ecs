@@ -77,7 +77,6 @@ module "hush_sensor" {
   event_reporting_console = var.event_reporting_console
   trace_host              = var.trace_host
   trace_pods_default      = var.trace_pods_default
-  report_tls              = var.report_tls
   enable_java_probing     = var.enable_java_probing
   cri_socket_path         = var.cri_socket_path
   docker_socket_path      = var.docker_socket_path

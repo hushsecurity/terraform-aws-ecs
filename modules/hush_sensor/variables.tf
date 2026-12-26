@@ -75,12 +75,6 @@ variable "trace_pods_default" {
   default     = true
 }
 
-variable "report_tls" {
-  description = "Enable TLS metadata reporting"
-  type        = bool
-  default     = false
-}
-
 variable "enable_java_probing" {
   description = "Enable Java probing in the sensor"
   type        = bool

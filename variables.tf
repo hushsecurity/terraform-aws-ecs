@@ -71,8 +71,10 @@ variable "trace_pods_default" {
   default     = true
 }
 
+# Kept so existing callers that set it still plan.
+# tflint-ignore: terraform_unused_declarations
 variable "report_tls" {
-  description = "Enable TLS metadata reporting"
+  description = "Deprecated and ignored. Use disable_tls_reporting."
   type        = bool
   default     = false
 }

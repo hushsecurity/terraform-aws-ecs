@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Deprecated
+
+- `report_tls` is ignored and will be removed in the next major release.
+  The sensor no longer reads it. Sensor v0.88.1 reports TLS handshake
+  metadata by default; if you set `report_tls = false` to opt out, set
+  `disable_tls_reporting = true` instead.
+
 ## [1.1.2] - 2026-01-05
 
 ### Added

@@ -37,7 +37,6 @@ resource "aws_ecs_task_definition" "hush_sensor_task_definition" {
         { name = "ECS_LAUNCH_TYPE", value = local.launch_type },
         { name = "TRACE_HOST", value = tostring(var.trace_host) },
         { name = "TRACE_PODS_DEFAULT", value = tostring(var.trace_pods_default) },
-        { name = "REPORT_TLS", value = tostring(var.report_tls) },
         { name = "SNOOPY_DISABLE_JAVA_PROBING", value = tostring(!var.enable_java_probing) },
         { name = "AKEYLESS_GATEWAY_DOMAIN", value = tostring(var.akeyless_gateway_domain) },
         { name = "EVENT_REPORTING_CONSOLE", value = var.event_reporting_console }
@@ -70,8 +69,7 @@ resource "aws_ecs_task_definition" "hush_sensor_task_definition" {
         { name = "ECS_SERVICE", value = local.service_name },
         { name = "ECS_TASK_DEFINITION", value = local.task_family },
         { name = "ECS_LAUNCH_TYPE", value = local.launch_type },
-        { name = "EVENT_REPORTING_CONSOLE", value = var.event_reporting_console },
-        { name = "REPORT_TLS", value = tostring(var.report_tls) }
+        { name = "EVENT_REPORTING_CONSOLE", value = var.event_reporting_console }
       ],
       secrets = var.deployment_credentials_secret_list,
       mountPoints = [
