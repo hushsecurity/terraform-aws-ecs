@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-26
+
 ### Added
 
 - `disable_tls_reporting` to turn off reporting of TLS handshake metadata.
   When unset, the sensor's default applies.
+- `enable_java_probing` to control Java probing in the sensor. Defaults to
+  `true`. When `false`, passes `SNOOPY_DISABLE_JAVA_PROBING=true` to the
+  sensor container.
 
 ### Deprecated
 
@@ -18,14 +23,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The sensor no longer reads it. Sensor v0.88.1 reports TLS handshake
   metadata by default; if you set `report_tls = false` to opt out, set
   `disable_tls_reporting = true` instead.
-
-## [1.1.2] - 2026-01-05
-
-### Added
-
-- Added `enable_java_probing` variable to control Java probing in the sensor
-- When set to `false`, passes `SNOOPY_DISABLE_JAVA_PROBING=true` to sensor container
-- Defaults to `true` (Java probing enabled by default)
 
 ## [1.1.1] - 2025-12-22
 
@@ -137,7 +134,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - First public release of the `terraform-hush-ecs` module.
 - Includes all modules, wiring, secrets, IAM roles, and ECS service definition.
 
-[unreleased]: https://github.com/hushsecurity/terraform-hush-ecs/compare/v1.1.0...HEAD
+[unreleased]: https://github.com/hushsecurity/terraform-aws-ecs/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/hushsecurity/terraform-aws-ecs/compare/v1.1.1...v1.2.0
+[1.1.1]: https://github.com/hushsecurity/terraform-aws-ecs/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/hushsecurity/terraform-hush-ecs/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/hushsecurity/terraform-hush-ecs/compare/v0.0.1...v1.0.0
 [0.0.1]: https://github.com/hushsecurity/terraform-hush-ecs/releases/tag/v0.0.1
