@@ -42,7 +42,9 @@ resource "aws_ecs_task_definition" "hush_sensor_task_definition" {
         { name = "EVENT_REPORTING_CONSOLE", value = var.event_reporting_console }
         ],
         var.cri_socket_path != null && var.cri_socket_path != "" ?
-      [{ name = "CRI_SOCKET_PATH", value = var.cri_socket_path }] : []),
+        [{ name = "CRI_SOCKET_PATH", value = var.cri_socket_path }] : [],
+        var.disable_tls_reporting != null ?
+      [{ name = "SNOOPY_DISABLE_TLS_REPORTING", value = tostring(var.disable_tls_reporting) }] : []),
       mountPoints = concat([
         { sourceVolume = "cgroupfs", containerPath = "/hostcgroup", readOnly = true },
         { sourceVolume = "vector-socket", containerPath = "/tmp/vector" },

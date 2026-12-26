@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `disable_tls_reporting` to turn off reporting of TLS handshake metadata.
+  When unset, the sensor's default applies.
+
 ### Deprecated
 
 - `report_tls` is ignored and will be removed in the next major release.

@@ -81,6 +81,12 @@ variable "enable_java_probing" {
   default     = true
 }
 
+variable "disable_tls_reporting" {
+  description = "Disable TLS handshake metadata reporting. Unset = sensor default"
+  type        = bool
+  default     = null
+}
+
 variable "cri_socket_path" {
   description = "Absolute path to the CRI socket used by the sensor (e.g., /var/run/containerd/containerd.sock)"
   type        = string
